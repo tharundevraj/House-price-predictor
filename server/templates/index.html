@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamPrice Bangalore Home Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav-bar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="DreamPrice home">
+        <span class="brand-mark">DP</span>
+        <span>DreamPrice</span>
+      </a>
+      <div class="nav-links">
+        <a href="#estimate">Estimator</a>
+        <a href="#market">Market</a>
+        <a href="#features">Features</a>
+        <a href="#activity">Activity</a>
+      </div>
+      <a class="nav-cta" href="#estimate">Start Estimate</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">Bangalore Real Estate ML</span>
+        <h1>Find a realistic home price before you shortlist.</h1>
+        <p>DreamPrice blends a trained price model, location intelligence, affordability math, and saved estimate history into one practical buying workspace.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#estimate">Estimate now</a>
+          <a class="secondary-link" href="#market">Explore locations</a>
+        </div>
+        <div class="hero-stats" aria-label="Platform highlights">
+          <div>
+            <strong id="locationCount">--</strong>
+            <span>live locations</span>
+          </div>
+          <div>
+            <strong>20%</strong>
+            <span>down payment model</span>
+          </div>
+          <div>
+            <strong>8.5%</strong>
+            <span>sample EMI rate</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-media" aria-label="DreamPrice preview">
+        <img src="{{ url_for('static', filename='hero-home-price.png') }}" alt="Home price estimator preview">
+      </div>
+    </section>
+
+    <section class="section estimator-section" id="estimate">
+      <div class="section-heading">
+        <span class="eyebrow">Estimator</span>
+        <h2>Price a property in seconds</h2>
+        <p>Choose the home size, rooms, bathrooms, and neighbourhood to get a price estimate with monthly affordability signals.</p>
+      </div>
+
+      <div class="estimator-layout">
+        <section class="panel estimator-panel" aria-labelledby="estimatorTitle">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Predictor</span>
+              <h3 id="estimatorTitle">Estimate a Property</h3>
+            </div>
+            <button class="ghost-btn" id="sampleBtn" type="button">Sample</button>
+          </div>
+
+          <div class="field">
+            <label for="uiSqft">Area</label>
+            <div class="input-row">
+              <input class="sqft-input" type="number" id="uiSqft" value="1000" min="300" max="10000">
+              <span>sq ft</span>
+            </div>
+            <input type="range" id="sqftRange" min="300" max="10000" step="50" value="1000">
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label>BHK</label>
+              <div class="segmented" id="bhkGroup">
+                <button type="button" class="toggle-btn" data-val="1">1</button>
+                <button type="button" class="toggle-btn active" data-val="2">2</button>
+                <button type="button" class="toggle-btn" data-val="3">3</button>
+                <button type="button" class="toggle-btn" data-val="4">4</button>
+                <button type="button" class="toggle-btn" data-val="5">5</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Bathrooms</label>
+              <div class="segmented" id="bathGroup">
+                <button type="button" class="toggle-btn" data-val="1">1</button>
+                <button type="button" class="toggle-btn active" data-val="2">2</button>
+                <button type="button" class="toggle-btn" data-val="3">3</button>
+                <button type="button" class="toggle-btn" data-val="4">4</button>
+                <button type="button" class="toggle-btn" data-val="5">5</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="uiLocations">Location</label>
+            <select class="location-select" id="uiLocations">
+              <option value="" disabled selected>Choose a location</option>
+            </select>
+          </div>
+
+          <button class="estimate-btn" id="estimateBtn" type="button">Estimate Price</button>
+          <div class="error-msg" id="errorMsg"></div>
+        </section>
+
+        <section class="panel result-panel" id="resultBox" aria-labelledby="resultTitle">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Result</span>
+              <h3 id="resultTitle">Awaiting Estimate</h3>
+            </div>
+            <div class="loading-dots" id="loadingDots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="price-lockup">
+            <span id="resultPrice">--</span>
+            <small>Lakh INR</small>
+          </div>
+
+          <div class="metric-grid">
+            <div>
+              <span>Price / sq ft</span>
+              <strong id="pricePerSqft">--</strong>
+            </div>
+            <div>
+              <span>Estimated EMI</span>
+              <strong id="monthlyEmi">--</strong>
+            </div>
+            <div>
+              <span>Loan Amount</span>
+              <strong id="loanAmount">--</strong>
+            </div>
+            <div>
+              <span>Down Payment</span>
+              <strong id="downPayment">--</strong>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section market-section" id="market">
+      <div class="section-heading">
+        <span class="eyebrow">Market</span>
+        <h2>Compare neighbourhood signals</h2>
+        <p>Switch between accessible and premium samples, then select a neighbourhood to send it straight into the estimator.</p>
+      </div>
+      <div class="market-layout">
+        <section class="panel compare-panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Compare</span>
+              <h3>Neighbourhood Snapshot</h3>
+            </div>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="affordable" type="button">Affordable</button>
+            <button class="tab-btn" data-tab="premium" type="button">Premium</button>
+          </div>
+          <div class="location-list" id="locationList"></div>
+        </section>
+
+        <aside class="market-note">
+          <h3>What the model helps with</h3>
+          <ul>
+            <li>Quickly compare location-led price movement before a site visit.</li>
+            <li>Translate a listed price into loan amount, down payment, and EMI.</li>
+            <li>Save recent estimates locally so you can compare options side by side.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section features-section" id="features">
+      <div class="section-heading">
+        <span class="eyebrow">Features</span>
+        <h2>Built for shortlisting decisions</h2>
+      </div>
+      <div class="feature-grid">
+        <article>
+          <span>01</span>
+          <h3>ML Price Prediction</h3>
+          <p>Uses the trained Bangalore home prices model to estimate values from area, BHK, bathrooms, and location.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Affordability Breakdown</h3>
+          <p>Shows price per square foot, loan estimate, EMI, and down payment from every prediction.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Location Discovery</h3>
+          <p>Highlights lower and higher priced sample neighbourhoods so users can compare likely tradeoffs.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Recent Estimate Log</h3>
+          <p>Keeps your latest property checks in a local database with a one-click clear option.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section activity-section" id="activity">
+      <div class="section-heading">
+        <span class="eyebrow">Activity</span>
+        <h2>Recent estimates</h2>
+        <p>Your latest prediction runs appear here as a lightweight comparison log.</p>
+      </div>
+      <section class="panel history-panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Database</span>
+            <h3>Saved Locally</h3>
+          </div>
+          <button class="ghost-btn" id="clearHistoryBtn" type="button">Clear</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="empty-state">No estimates yet.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>DreamPrice</strong>
+      <span>Bangalore home price intelligence</span>
+    </div>
+    <div class="status-pill" id="apiStatus">Checking API</div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
